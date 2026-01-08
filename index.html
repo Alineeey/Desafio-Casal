@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio de Depósitos | Aline & Maycon</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-screen" class="overlay">
+        <div class="login-card">
+            <div class="logo-icon">🤩</div>
+            <h1>Iniciar Jornada</h1>
+            <p>Selecione seu perfil para continuar</p>
+            <div class="profile-options">
+                <button onclick="selectUser('Aline')" class="btn-profile aline">Aline</button>
+                <button onclick="selectUser('Maycon')" class="btn-profile maycon">Maycon</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+        <header>
+            <div class="header-container">
+                <div class="brand">
+                    <span class="badge">PROJETINHO S2</span>
+                    <h1>Desafio de Depósitos</h1>
+                </div>
+                <div class="user-control">
+                    <span id="user-tag">Usuário: <strong id="current-user-display">---</strong></span>
+                    <button onclick="logout()" class="btn-logout">Trocar Perfil</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="container">
+            <div class="stats-grid">
+                <div class="card stat-main">
+                    <div class="progress-header">
+                        <h2 id="fase-label">Fase 1</h2>
+                        <span id="counter-label" class="counter">0 / 50</span>
+                    </div>
+                    <div class="progress-bar-wrapper">
+                        <div id="progress-aline" class="bar aline-bg"></div>
+                        <div id="progress-maycon" class="bar maycon-bg"></div>
+                    </div>
+                    <div class="total-box">
+                        <small>TOTAL ACUMULADO (TODAS AS FASES)</small>
+                        <h3 id="total-value">R$ 0,00</h3>
+                    </div>
+                </div>
+
+                <div class="card deposit-card">
+                    <h3>Novo Depósito</h3>
+                    <p class="helper-text">Digite o valor do depósito:</p>
+                    <div class="input-area">
+                        <span class="currency-prefix">R$</span>
+                        <input type="number" id="deposit-amount" placeholder="00" min="1">
+                    </div>
+                    <button onclick="confirmDeposit()" class="btn-confirm">Confirmar e Marcar</button>
+                </div>
+            </div>
+
+            <nav class="phase-selector">
+                <button onclick="changePhase(1)" id="btn-f1" class="phase-btn active">Fase 50</button>
+                <button onclick="changePhase(2)" id="btn-f2" class="phase-btn locked" disabled>Fase 100</button>
+                <button onclick="changePhase(3)" id="btn-f3" class="phase-btn locked" disabled>Fase 200</button>
+            </nav>
+
+            <div class="main-grid">
+                <section class="grid-card card">
+                    <div class="grid-header">
+                        <h3>Tabela de Depósitos</h3>
+                        <div class="legend">
+                            <span><i class="dot aline"></i> Aline</span>
+                            <span><i class="dot maycon"></i> Maycon</span>
+                        </div>
+                    </div>
+                    <div id="deposit-grid" class="grid-container"></div>
+                </section>
+
+                <aside class="history-card card">
+                    <h3>Últimos Registros</h3>
+                    <div id="history-list" class="history-list">
+                        </div>
+                    <button onclick="resetSystem()" class="btn-reset">Resetar TODO o Desafio</button>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
